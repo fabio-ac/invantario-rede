@@ -1,0 +1,101 @@
+# Inventário de Dispositivos de Rede
+
+API REST desenvolvida em Java com Spring Boot para gerenciamento de dispositivos de rede — roteadores, switches, access points e computadores.
+
+##Tecnologias utilizadas
+
+- Java 17+
+- Spring Boot 3.4.1
+- Spring Data JPA
+- H2 Database (banco em memória)
+- Maven
+
+##Como rodar o projeto
+
+### Pré-requisitos
+- Java 17+ instalado
+- Maven instalado
+
+###Passos
+```bash
+# Clone o repositório
+git clone https://github.com/fabio-ac/inventario-rede.git
+
+# Entre na pasta
+cd inventario-rede
+
+# Rode o projeto
+./mvnw spring-boot:run
+
+
+A API estará disponível em `http://localhost:8080`
+O console do banco H2 estará disponível em `http://localhost:8080/h2-console`
+- JDBC URL: `jdbc:h2:mem:inventariodb`
+- Usuário: `sa`
+- Senha: (vazia)
+
+### Dispositivos
+
+##Endpoints
+| Método | URL | Descrição |
+|--------|-----|-----------|
+| GET | `/api/dispositivos` | Lista todos os dispositivos |
+| GET | `/api/dispositivos/{id}` | Busca dispositivo por ID |
+| GET | `/api/dispositivos/tipo/{tipo}` | Filtra por tipo |
+| GET | `/api/dispositivos/status/{status}` | Filtra por status |
+| POST | `/api/dispositivos` | Cadastra novo dispositivo |
+| PUT | `/api/dispositivos/{id}` | Atualiza dispositivo |
+| DELETE | `/api/dispositivos/{id}` | Remove dispositivo |
+
+### Tipos disponíveis
+`ROTEADOR` `SWITCH` `AP` `PC`
+
+### Status disponíveis
+`ATIVO` `INATIVO` `MANUTENCAO`
+
+##Exemplo de uso
+### Cadastrar dispositivo (POST)
+```json
+{
+    "nome": "Roteador-Principal",
+    "tipo": "ROTEADOR",
+    "enderecoIp": "192.168.0.1",
+    "enderecoMac": "AA:BB:CC:11:22:33",
+    "localizacao": "Sala de Servidores",
+    "status": "ATIVO",
+    "fabricante": "Cisco"
+}
+```
+### Resposta (201 Created)
+```json
+{
+    "id": 1,
+    "nome": "Roteador-Principal",
+    "tipo": "ROTEADOR",
+    "enderecoIp": "192.168.0.1",
+    "enderecoMac": "AA:BB:CC:11:22:33",
+    "localizacao": "Sala de Servidores",
+    "status": "ATIVO",
+    "fabricante": "Cisco"
+}
+```
+
+##Estrutura do projeto
+src/main/java/com/fabio/inventario_rede/
+├── controller/
+│   └── DispositivoController.java
+├── service/
+│   └── DispositivoService.java
+├── repository/
+│   └── DispositivoRepository.java
+├── model/
+│   ├── Dispositivo.java
+│   ├── TipoDispositivo.java
+│   └── StatusDispositivo.java
+└── exception/
+    ├── DispositivoNotFoundException.java
+    └── GlobalExceptionHandler.java
+
+
+##Autor
+Fabio Ataide — [LinkedIn](https://www.linkedin.com/in/fabioataidecarvalho) · [GitHub](https://github.com/fabio-ac)

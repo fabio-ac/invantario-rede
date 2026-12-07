@@ -1,5 +1,6 @@
 package com.fabio.inventario_rede.service;
 
+import com.fabio.inventario_rede.exception.DispositivoNotFoundException;
 import com.fabio.inventario_rede.model.Dispositivo;
 import com.fabio.inventario_rede.model.StatusDispositivo;
 import com.fabio.inventario_rede.model.TipoDispositivo;
@@ -19,7 +20,7 @@ public class DispositivoService {
     }
     public Dispositivo buscarPorId(Long id){
         return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Dispositivo não encontrado com id: " + id));
+                .orElseThrow(() -> new DispositivoNotFoundException("Dispositivo não encontrado com id: " + id));
     }
     public List<Dispositivo> buscarPorTipo(TipoDispositivo tipo){
         return repository.findByTipo(tipo);
